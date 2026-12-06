@@ -259,10 +259,12 @@ test('data survives a server restart through the JSON store', async () => {
     body: JSON.stringify({ name: 'Savon', purchasePrice: 350, salePrice: 500, stock: 20 }),
   });
   assert.equal(created.status, 201);
+  first.server.closeAllConnections?.();
   await new Promise((resolve) => first.server.close(resolve));
 
   const second = await start();
   const list = await fetch(`${second.baseUrl}/api/products`).then((res) => res.json());
+  second.server.closeAllConnections?.();
   await new Promise((resolve) => second.server.close(resolve));
 
   assert.equal(list.products.length, 1);
