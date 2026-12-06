@@ -28,6 +28,7 @@ async function withServer(run) {
   try {
     await run({ call, store, baseUrl });
   } finally {
+    server.closeAllConnections?.();
     await new Promise((resolve) => server.close(resolve));
   }
 }
@@ -255,7 +256,7 @@ test('data survives a server restart through the JSON store', async () => {
   const created = await fetch(`${first.baseUrl}/api/products`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ name: 'Savon', salePrice: 500, stock: 20 }),
+    body: JSON.stringify({ name: 'Savon', purchasePrice: 350, salePrice: 500, stock: 20 }),
   });
   assert.equal(created.status, 201);
   await new Promise((resolve) => first.server.close(resolve));
