@@ -44,13 +44,15 @@ export function normalizeProductInput(body, existing = null) {
     input.salePrice = parseNumber(body.salePrice, 'salePrice', { min: 0, max: 1e12 });
   }
   if (!existing || provided('stock')) {
-    input.stock = parseNumber(body.stock, 'stock', { min: 0, integer: true, max: 1e9 });
+    input.stock = parseNumber(body.stock, 'stock', { required: false, min: 0, integer: true, max: 1e9, fallback: 0 });
   }
   if (!existing || provided('lowStockThreshold')) {
     input.lowStockThreshold = parseNumber(body.lowStockThreshold, 'lowStockThreshold', {
+      required: false,
       min: 0,
       integer: true,
       max: 1e9,
+      fallback: 5,
     });
   }
   return input;
