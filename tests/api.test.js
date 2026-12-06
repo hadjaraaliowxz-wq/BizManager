@@ -11,7 +11,7 @@ async function withServer(run) {
   const store = new Store(path.join(dir, 'db.json'));
   const app = createApp({ store });
   const server = await new Promise((resolve) => {
-    const listener = app.listen(0, '127.0.0.1', () => resolve(listener));
+    const listener = app.listen(0, '0.0.0.0', () => resolve(listener));
   });
   const baseUrl = `http://127.0.0.1:${server.address().port}`;
 
@@ -247,7 +247,7 @@ test('data survives a server restart through the JSON store', async () => {
     const store = new Store(file);
     const app = createApp({ store });
     const server = await new Promise((resolve) => {
-      const listener = app.listen(0, '127.0.0.1', () => resolve(listener));
+      const listener = app.listen(0, '0.0.0.0', () => resolve(listener));
     });
     return { server, baseUrl: `http://127.0.0.1:${server.address().port}` };
   };
